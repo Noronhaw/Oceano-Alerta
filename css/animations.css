@@ -1,0 +1,200 @@
+/* ============================================================
+   OCEANO ALERTA — Animações e Micro-interações
+   ============================================================ */
+
+/* ── Keyframes ── */
+@keyframes fadeIn    { from { opacity: 0; }                      to { opacity: 1; } }
+@keyframes fadeOut   { from { opacity: 1; }                      to { opacity: 0; } }
+@keyframes slideUp   { from { transform: translateY(24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes slideDown { from { transform: translateY(-24px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+@keyframes scaleIn   { from { transform: scale(0.85); opacity: 0; }      to { transform: scale(1); opacity: 1; } }
+@keyframes pulse     { 0%, 100% { opacity: 1; transform: scale(1); }     50% { opacity: 0.6; transform: scale(1.05); } }
+@keyframes bounce    { 0%,100% { transform: translateY(0); }  50% { transform: translateY(-8px); } }
+@keyframes spin      { from { transform: rotate(0deg); }       to { transform: rotate(360deg); } }
+@keyframes shimmer   { from { background-position: -200% 0; }  to { background-position: 200% 0; } }
+@keyframes ripple    { from { transform: scale(0); opacity: 0.6; } to { transform: scale(2.5); opacity: 0; } }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px) scale(0.96); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to   { opacity: 0; transform: translateY(8px) scale(0.95); }
+}
+
+@keyframes skeleton-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Wave animations ── */
+@keyframes wave1 {
+  0%   { transform: translateX(-10%) scaleY(1.0); }
+  50%  { transform: translateX(0%)   scaleY(1.1); }
+  100% { transform: translateX(-10%) scaleY(1.0); }
+}
+@keyframes wave2 {
+  0%   { transform: translateX(5%)  scaleY(0.9); }
+  50%  { transform: translateX(-5%) scaleY(1.0); }
+  100% { transform: translateX(5%)  scaleY(0.9); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  33%       { transform: translateY(-12px) rotate(2deg); }
+  66%       { transform: translateY(-8px) rotate(-1deg); }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(41,182,246,0.3); }
+  50%       { box-shadow: 0 0 35px rgba(41,182,246,0.6); }
+}
+
+/* ── Splash Waves ── */
+.wave-container {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  overflow: hidden; height: 200px;
+}
+.wave {
+  position: absolute; bottom: 0;
+  width: 120%; left: -10%;
+  border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+}
+.wave-1 {
+  height: 80px;
+  background: rgba(41,182,246,0.25);
+  animation: wave1 6s ease-in-out infinite;
+}
+.wave-2 {
+  height: 60px; bottom: 10px;
+  background: rgba(0,137,123,0.2);
+  animation: wave2 8s ease-in-out infinite;
+}
+.wave-3 {
+  height: 45px; bottom: 20px;
+  background: rgba(21,101,192,0.3);
+  animation: wave1 10s ease-in-out infinite reverse;
+}
+
+/* ── FAB pulse ring ── */
+.fab-ring {
+  position: absolute; inset: -6px;
+  border-radius: var(--radius-full);
+  border: 2px solid rgba(41,182,246,0.4);
+  animation: ripple 2s ease-out infinite;
+  pointer-events: none;
+}
+
+/* ── Staggered list items ── */
+.stagger-item {
+  animation: slideUp 0.4s ease forwards;
+  opacity: 0;
+}
+.stagger-item:nth-child(1)  { animation-delay: 0.05s; }
+.stagger-item:nth-child(2)  { animation-delay: 0.10s; }
+.stagger-item:nth-child(3)  { animation-delay: 0.15s; }
+.stagger-item:nth-child(4)  { animation-delay: 0.20s; }
+.stagger-item:nth-child(5)  { animation-delay: 0.25s; }
+.stagger-item:nth-child(6)  { animation-delay: 0.30s; }
+.stagger-item:nth-child(7)  { animation-delay: 0.35s; }
+.stagger-item:nth-child(8)  { animation-delay: 0.40s; }
+.stagger-item:nth-child(9)  { animation-delay: 0.45s; }
+.stagger-item:nth-child(10) { animation-delay: 0.50s; }
+
+/* ── Loading spinner ── */
+.spinner {
+  width: 24px; height: 24px;
+  border: 2.5px solid rgba(255,255,255,0.2);
+  border-top-color: var(--ocean-300);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+.spinner-lg {
+  width: 48px; height: 48px;
+  border-width: 4px;
+}
+
+/* ── Checkmark success ── */
+@keyframes checkmark {
+  0%   { stroke-dashoffset: 50; }
+  100% { stroke-dashoffset: 0; }
+}
+.success-check {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: rgba(67,160,71,0.15);
+  border: 2px solid var(--green-300);
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto;
+}
+.success-check svg {
+  width: 36px; height: 36px;
+  stroke: var(--green-300);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.success-check .check-path {
+  stroke-dasharray: 50;
+  stroke-dashoffset: 50;
+  animation: checkmark 0.5s ease 0.2s forwards;
+}
+
+/* ── Page transitions ── */
+.page-enter { animation: slideUp 0.35s ease forwards; }
+.page-exit  { animation: fadeOut 0.2s ease forwards; }
+
+/* ── Floating particles (splash) ── */
+@keyframes particle-float {
+  0%   { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+  25%  { transform: translateY(-30px) translateX(10px) scale(1.1); opacity: 0.8; }
+  50%  { transform: translateY(-15px) translateX(-5px) scale(0.9); opacity: 0.7; }
+  75%  { transform: translateY(-40px) translateX(15px) scale(1.05); opacity: 0.5; }
+  100% { transform: translateY(-60px) translateX(5px) scale(0.8); opacity: 0; }
+}
+
+/* ── Map marker pulse ── */
+@keyframes markerPulse {
+  0%   { transform: scale(1); opacity: 0.8; }
+  50%  { transform: scale(1.4); opacity: 0.4; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+.marker-pulse {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: currentColor;
+  animation: markerPulse 2s ease-out infinite;
+  opacity: 0;
+}
+
+/* ── Notification badge bounce ── */
+@keyframes notifBounce {
+  0%, 100% { transform: scale(1); }
+  30%       { transform: scale(1.4); }
+  60%       { transform: scale(0.9); }
+}
+.notif-badge {
+  position: absolute; top: -4px; right: -4px;
+  width: 16px; height: 16px;
+  background: var(--coral-500);
+  border-radius: 50%;
+  border: 2px solid var(--surface-600);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 900; color: white;
+  animation: notifBounce 0.4s ease;
+}
+
+/* ── Swipe hint ── */
+@keyframes swipeHint {
+  0%, 100% { transform: translateX(0); opacity: 0.5; }
+  50%       { transform: translateX(6px); opacity: 1; }
+}
+
+/* ── Typing indicator ── */
+@keyframes typingDot {
+  0%, 80%, 100% { transform: scale(0.6); opacity: 0.4; }
+  40%           { transform: scale(1.0); opacity: 1; }
+}
+.typing-dot { display: inline-block; border-radius: 50%; animation: typingDot 1.2s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
